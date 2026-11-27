@@ -71,7 +71,10 @@ function ExamPage() {
                 Signed by {rx.doctor_name} · valid until {fmtDate(rx.expires_at)}
               </p>
             </div>
-            <Button onClick={() => void downloadRxPdf(rx, profile?.full_name ?? "", profile?.date_of_birth ?? null)}>
+            <Button onClick={async () => {
+              await downloadRxPdf(rx, profile?.full_name ?? "", profile?.date_of_birth ?? null);
+              window.__lovableEvents?.track?.("project.prescription_downloaded", {});
+            }}>
               <Download /> PDF
             </Button>
           </div>

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.doctor_review_completed": {
+      "event_schema_version": 1,
+      "description": "A doctor successfully saved a completed exam review (prescription or referral); the outcome is not included.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.exam_started": {
+      "event_schema_version": 1,
+      "description": "The patient passed the health eligibility check and continued into the exam wizard.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.exam_submitted": {
+      "event_schema_version": 1,
+      "description": "The patient's exam submission was successfully saved for doctor review.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.patient_signed_up": {
+      "event_schema_version": 1,
+      "description": "A successful email/password registration returned a newly created patient identity; excludes existing-email responses and OAuth sign-ins. Email confirmation is not counted here.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.prescription_downloaded": {
+      "event_schema_version": 1,
+      "description": "The patient's prescription PDF was generated and its browser save operation resolved; does not prove the file was retained on disk.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  }
+}

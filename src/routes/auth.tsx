@@ -43,11 +43,15 @@ function AuthPage() {
     setBusy(true);
     try {
       if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email: form.email, password: form.password,
           options: { emailRedirectTo: window.location.origin, data: { full_name: form.name } },
         });
         if (error) throw error;
+        // Auth returns no identities for an existing email; don't count that as a new patient.
+        if (data.user?.identities?.length) {
+          window.__lovableEvents?.track?.("project.patient_signed_up", {});
+        }
         setSent(true);
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: form.email, password: form.password });

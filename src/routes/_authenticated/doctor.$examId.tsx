@@ -89,6 +89,7 @@ function Review() {
         reviewer_id: me.id, reviewed_at: new Date().toISOString(), doctor_note: note || null,
       }).eq("id", exam.id);
       if (error) throw error;
+      window.__lovableEvents?.track?.("project.doctor_review_completed", {});
       await qc.invalidateQueries({ queryKey: ["exams"] });
       await qc.invalidateQueries({ queryKey: ["exam", exam.id] });
       toast.success(mode === "approve" ? "Prescription signed" : "Patient referred");

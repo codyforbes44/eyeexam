@@ -149,6 +149,7 @@ function ExamWizard() {
         .select("id")
         .single();
       if (error) throw error;
+      window.__lovableEvents?.track?.("project.exam_submitted", {});
       tracker.stop();
       await qc.invalidateQueries({ queryKey: ["exams"] });
       toast.success("Sent to a doctor for review");
@@ -529,7 +530,10 @@ function HealthStep({
         <Button
           onClick={() => {
             setChecked(true);
-            if (canTakeOnlineExam(health)) onNext();
+            if (canTakeOnlineExam(health)) {
+              window.__lovableEvents?.track?.("project.exam_started", {});
+              onNext();
+            }
           }}
         >
           Continue

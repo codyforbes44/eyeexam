@@ -77,5 +77,5 @@ export async function downloadRxPdf(rx: RxRecord, patientName: string, dob: stri
     56,
     740,
   );
-  doc.save(`prescription-${rx.signed_at.slice(0, 10)}.pdf`);
+  await doc.save(`prescription-${rx.signed_at.slice(0, 10)}.pdf`, { returnPromise: true });
 }
