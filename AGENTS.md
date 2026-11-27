@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Face tracking runs in the browser with MediaPipe Face Landmarker (src/hooks/use-face-tracker.ts); camera video never leaves the device, only numbers are saved. Why: privacy for medical data.
+- Iris diameter (11.7 mm) is the ruler for viewing distance and pupil distance; a credit-card calibration gives screen px/mm. Why: no extra hardware needed.
+- Clinical rules (acuity scoring, PD averaging, warning-sign stops, Rx expiry) live in src/lib/exam-logic.ts with tests in src/test/exam-logic.test.ts. Why: keep medical logic pure and tested.
+- Roles (patient/doctor/admin) live in user_roles; signup trigger makes everyone a patient; only admins grant doctor via src/lib/admin.functions.ts. Why: prevent self-promotion.
+- Exam/prescription access is enforced by RLS; app reads use the browser client. Why: one source of truth for who can see medical data.
+- Prescription PDFs are generated client-side with jsPDF from the signed prescription row. Why: no server runtime cost.
