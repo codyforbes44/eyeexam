@@ -52,7 +52,7 @@ function Landing() {
             <Button asChild size="lg" variant="ghost"><a href="#how">How it works</a></Button>
           </div>
         </div>
-        <div aria-hidden="true" className="relative rounded-[2rem] border bg-chart-paper p-8 text-center shadow-xl">
+        <div aria-hidden="true" className="relative rounded-[2rem] border bg-chart-paper p-8 pb-14 text-center shadow-xl">
           <div className="space-y-3 font-mono font-bold text-chart-ink">
             {CHART.map((r, i) => (
               <div key={i} className="grid grid-cols-[2rem_1fr_2rem] items-center">
