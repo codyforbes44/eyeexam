@@ -33,6 +33,10 @@ export const Route = createFileRoute("/_authenticated/exam/new")({
     meta: [
       { title: "New eye exam — ClearSight" },
       { name: "description", content: "Take your at-home vision tests for doctor review." },
+      { property: "og:title", content: "New eye exam — ClearSight" },
+      { property: "og:description", content: "Take ClearSight vision screening tests for licensed doctor review." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ExamWizard,

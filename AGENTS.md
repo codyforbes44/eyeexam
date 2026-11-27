@@ -36,3 +36,5 @@ use the editor.
 - Roles (patient/doctor/admin) live in user_roles; signup trigger makes everyone a patient; only admins grant doctor via src/lib/admin.functions.ts. Why: prevent self-promotion.
 - Exam/prescription access is enforced by RLS; app reads use the browser client. Why: one source of truth for who can see medical data.
 - Prescription PDFs are generated client-side with jsPDF from the signed prescription row. Why: no server runtime cost.
+- Patient AI questions use an authenticated server function with RLS and explicit ownership/review checks; only minimal recorded results are sent to AI Gateway after consent. Why: prevent cross-patient disclosures and keep explanations separate from medical decisions.
+- Question conversations remain in component memory, and AI requests use generated SDK contracts with the workspace default zero-retention text model. Why: avoid persisting sensitive chat and maintain typed gateway compatibility.

@@ -9,7 +9,7 @@ import { listDoctors, setDoctorRole } from "@/lib/admin.functions";
 import { meQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Admin — ClearSight" }, { name: "description", content: "Manage doctors." }] }),
+  head: () => ({ meta: [{ title: "Admin — ClearSight" }, { name: "description", content: "Manage doctors." }, { property: "og:title", content: "Admin — ClearSight" }, { property: "og:description", content: "Manage ClearSight's licensed doctor access." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(meQuery),
   component: Admin,
 });

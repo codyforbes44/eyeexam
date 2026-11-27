@@ -15,7 +15,7 @@ import { firstOf, type EyeRx, type RxValues } from "@/lib/rx";
 import { prescriptionExpiry } from "@/lib/exam-logic";
 
 export const Route = createFileRoute("/_authenticated/doctor/$examId")({
-  head: () => ({ meta: [{ title: "Review exam — ClearSight" }, { name: "description", content: "Review a patient's exam." }] }),
+  head: () => ({ meta: [{ title: "Review exam — ClearSight" }, { name: "description", content: "Review a patient's exam." }, { property: "og:title", content: "Review exam — ClearSight" }, { property: "og:description", content: "Review recorded eye screening results and sign a prescription or referral." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   loader: async ({ context, params }) => {
     await context.queryClient.ensureQueryData(meQuery);
     const exam = await context.queryClient.ensureQueryData(examQuery(params.examId));

@@ -4,12 +4,21 @@ import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/status-badge";
 import { ExamResults } from "@/components/exam-results";
-import { examQuery } from "@/lib/queries";
+import { ExamQuestions } from "@/components/exam-questions";
+import { canAskAboutExam } from "@/lib/exam-questions";
+import { examQuery, meQuery } from "@/lib/queries";
 import { EXAM_TYPE_LABEL, fmtDate } from "@/lib/format";
 import { downloadRxPdf, firstOf, type RxRecord } from "@/lib/rx";
 
 export const Route = createFileRoute("/_authenticated/exam/$examId")({
-  head: () => ({ meta: [{ title: "Exam — ClearSight" }, { name: "description", content: "Your exam status and prescription." }] }),
+  head: () => ({ meta: [
+    { title: "Exam results and questions — ClearSight" },
+    { name: "description", content: "Your reviewed eye exam, signed prescription and AI explanations of recorded results." },
+    { property: "og:title", content: "Exam results and questions — ClearSight" },
+    { property: "og:description", content: "Your reviewed eye exam, prescription and questions about your results." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   loader: async ({ context, params }) => {
     const exam = await context.queryClient.ensureQueryData(examQuery(params.examId));
     if (!exam) throw notFound();
@@ -25,6 +34,7 @@ export const Route = createFileRoute("/_authenticated/exam/$examId")({
 
 function ExamPage() {
   const { examId } = Route.useParams();
+  const { data: me } = useSuspenseQuery(meQuery);
   const { data: exam } = useSuspenseQuery(examQuery(examId));
   if (!exam) return null;
   const rx = firstOf(exam.prescriptions) as unknown as RxRecord | null;
@@ -91,6 +101,7 @@ function ExamPage() {
         <h2 className="font-display text-2xl">Your test results</h2>
         <ExamResults results={exam.results} pd={exam.pd_mm} />
       </section>
+      {me && canAskAboutExam(exam, me.id) && <ExamQuestions key={exam.id} examId={exam.id} />}
     </main>
   );
 }

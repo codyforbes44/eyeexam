@@ -6,7 +6,7 @@ import { EXAM_TYPE_LABEL, fmtDate } from "@/lib/format";
 import { firstOf } from "@/lib/rx";
 
 export const Route = createFileRoute("/_authenticated/doctor/")({
-  head: () => ({ meta: [{ title: "Review queue — ClearSight" }, { name: "description", content: "Exams waiting for doctor review." }] }),
+  head: () => ({ meta: [{ title: "Review queue — ClearSight" }, { name: "description", content: "Exams waiting for doctor review." }, { property: "og:title", content: "Review queue — ClearSight" }, { property: "og:description", content: "ClearSight exams awaiting licensed doctor review." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   loader: async ({ context }) => {
     await Promise.all([context.queryClient.ensureQueryData(meQuery), context.queryClient.ensureQueryData(reviewQueueQuery)]);
   },

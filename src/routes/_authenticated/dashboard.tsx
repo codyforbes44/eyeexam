@@ -12,7 +12,7 @@ import { meQuery, myExamsQuery } from "@/lib/queries";
 import { EXAM_TYPE_LABEL, fmtDate } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "My exams — ClearSight" }, { name: "description", content: "Your eye exams and prescriptions." }] }),
+  head: () => ({ meta: [{ title: "My exams — ClearSight" }, { name: "description", content: "Your eye exams and prescriptions." }, { property: "og:title", content: "My exams — ClearSight" }, { property: "og:description", content: "Your ClearSight eye exams and doctor-signed prescriptions." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   loader: async ({ context }) => {
     const me = await context.queryClient.ensureQueryData(meQuery);
     if (me) await context.queryClient.ensureQueryData(myExamsQuery(me.id));
